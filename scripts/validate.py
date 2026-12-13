@@ -11,8 +11,12 @@ Checks (exit 1 on any error, every problem is listed):
   * every v1 version folder: manifest schemaVersion 1.x, each file of manifest.files exists with that sha256 and count,
     schemas/ match manifest.schemaHashes, every data file (and the manifest) validates against its JSON Schema,
     no files besides manifest.json, CHANGES.md, manifest.files and schemas/;
+  * supplements: files added to a published version later (e.g. logistics.json) are listed with sha256 in
+    v1/<version>/supplement.json (written by the extractor's `export supplement`); they are checked like manifest files
+    and must not overlap them;
   * with --base: published v1 files are immutable - a file under v1/<version>/ that exists in <base> must be unchanged,
     unless that version is a beta in <base> (re-export of an experimental build). New versions and new files are fine.
+    supplement.json may only grow: every entry it had in <base> must stay as it was.
 
 Needs: Python >= 3.10 and the jsonschema package (pip install jsonschema).
 """
@@ -104,9 +108,27 @@ def check_v1_version(vdir: Path, errors: list[str], Validator) -> dict | None:
         return None
     if not str(mf.get('schemaVersion', '')).startswith('1.'):
         errors.append(f'v1/{name}: manifest schemaVersion {mf.get("schemaVersion")!r} is not 1.x')
-    files = mf.get('files') or {}
-    schema_hashes = mf.get('schemaHashes') or {}
-    allowed = {'manifest.json', 'CHANGES.md'} | set(files) | {f'schemas/{n}' for n in schema_hashes}
+    files = dict(mf.get('files') or {})
+    schema_hashes = dict(mf.get('schemaHashes') or {})
+    sup = None
+    if (vdir / 'supplement.json').is_file():
+        try:
+            sup = read_json(vdir / 'supplement.json')
+        except (OSError, ValueError) as ex:
+            errors.append(f'v1/{name}/supplement.json unreadable: {ex}')
+    if sup is not None:
+        if sup.get('schema') != 'foundry-data/supplement@1':
+            errors.append(f'v1/{name}/supplement.json: schema {sup.get("schema")!r} is not foundry-data/supplement@1')
+        for k in ('gameVersion', 'steamBuildId'):
+            if sup.get(k) != mf.get(k):
+                errors.append(f'v1/{name}/supplement.json: {k} {sup.get(k)!r} differs from manifest.json')
+        for rel in sorted(set(sup.get('files') or {}) & set(files)):
+            errors.append(f'v1/{name}/supplement.json lists {rel}, which manifest.json already lists')
+        for n in sorted(set(sup.get('schemaHashes') or {}) & set(schema_hashes)):
+            errors.append(f'v1/{name}/supplement.json lists schemas/{n}, which manifest.json already lists')
+        files |= {k: v for k, v in (sup.get('files') or {}).items() if k not in files}
+        schema_hashes |= {k: v for k, v in (sup.get('schemaHashes') or {}).items() if k not in schema_hashes}
+    allowed = {'manifest.json', 'CHANGES.md', 'supplement.json'} | set(files) | {f'schemas/{n}' for n in schema_hashes}
     for p in sorted(vdir.rglob('*')):
         if p.is_file() and str(p.relative_to(vdir)) not in allowed:
             errors.append(f'v1/{name}/{p.relative_to(vdir)}: not part of the export (not in manifest.json)')
@@ -210,6 +232,21 @@ def git(*args: str) -> str:
     return subprocess.run(['git', *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout
 
 
+def supplement_shrinks(base: str, path: str) -> list[str]:
+    """Entries of supplement.json in base that the working tree changed or dropped."""
+    try:
+        old = json.loads(git('show', f'{base}:{path}'))
+        new = read_json(ROOT / path)
+    except (subprocess.CalledProcessError, OSError, ValueError) as ex:
+        return [f'{path}: cannot compare with {base} ({ex})']
+    bad = [f'{path}: {key}.{k} changed or removed (supplements are append-only)'
+           for key in ('files', 'schemaHashes') for k, v in (old.get(key) or {}).items() if (new.get(key) or {}).get(k) != v]
+    bad += [f'{path}: {k} changed' for k in ('gameVersion', 'steamBuildId') if new.get(k) != old.get(k)]
+    if (new.get('history') or [])[:len(old.get('history') or [])] != (old.get('history') or []):
+        bad.append(f'{path}: history rewritten (supplements are append-only)')
+    return bad
+
+
 def check_immutable(base: str, errors: list[str]) -> None:
     """Files under v1/<version>/ that exist in base must not change (except versions that are a beta in base)."""
     changed = [line.split('\t') for line in git('diff', '--name-status', '--no-renames', base, '--', 'v1/').splitlines()]
@@ -226,6 +263,9 @@ def check_immutable(base: str, errors: list[str]) -> None:
     for status, path in ((c[0], c[-1]) for c in changed if c):
         parts = path.split('/')
         if len(parts) < 3 or status == 'A':                    # pointer files, or a new file
+            continue
+        if len(parts) == 3 and parts[2] == 'supplement.json' and status == 'M':
+            errors.extend(supplement_shrinks(base, path))      # may only grow
             continue
         if not was_beta(parts[1]):
             errors.append(f'{path}: published file {"deleted" if status == "D" else "changed"} ({status}); '
