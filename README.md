@@ -103,6 +103,7 @@ GET /v1/<version>/CHANGES.md          changes against the previous version (Germ
 - `channel` is `stable` (released build) or `beta` (Steam experimental branch). Treat a missing `channel` as `stable`. Default to `latest_stable.json`, not `latest.json`.
 - Folder names are opaque: `v<gameVersion>`, or `v<gameVersion>-b<steamBuildId>` when the same version is re-exported from another build. Read `gameVersion` from the data; do not parse folder names.
 - Published version folders are **immutable**. A stable version is never changed in place; new data is published as a new version. The only exception is a beta, which may be replaced by a newer export of the same experimental build.
+- **Supplements:** a file type added to the exporter later (so far `logistics.json`: belts, pipes, miners, pumps, blast furnace, power) can be added to an already published version without touching its files. Such files are listed with `sha256` and `count` in `v1/<version>/supplement.json` (same format as `manifest.files`), and their schemas under `schemas/`. `supplement.json` only ever grows. Clients load them as optional files: `GET /v1/<version>/logistics.json` (404 = not available).
 - Values marked as unverified in the exporter's findings (hand crafting ×3, Heavy Caster ×32, assembly line 31.86/min) come from the game code and have not been measured in game.
 
 ---
