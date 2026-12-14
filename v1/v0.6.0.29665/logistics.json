@@ -1,0 +1,943 @@
+{
+  "schema": "foundry-data/logistics@1",
+  "gameVersion": "0.6.0.29665",
+  "steamBuildId": "27308550",
+  "count": 12,
+  "belts": [
+    {
+      "id": "_base_conveyor_i",
+      "name": "Conveyor I",
+      "itemsPerMinute": 160.0,
+      "slotsPerTick": 2,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_conveyor_ii",
+      "name": "Conveyor II",
+      "itemsPerMinute": 320.0,
+      "slotsPerTick": 4,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_conveyor_iii",
+      "name": "Conveyor III",
+      "itemsPerMinute": 640.0,
+      "slotsPerTick": 8,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_conveyor_iv",
+      "name": "Conveyor IV",
+      "itemsPerMinute": 1280.0,
+      "slotsPerTick": 16,
+      "basis": "ui-formula"
+    }
+  ],
+  "pipes": [
+    {
+      "id": "_base_pipe",
+      "name": "Pipe",
+      "litersPerMinute": 36000,
+      "buildable": "_base_pipe_straight",
+      "complexityLimit": 300,
+      "litersPerMinuteOverComplexityLimit": 3600.0,
+      "basis": "template"
+    },
+    {
+      "id": "_base_pipeline",
+      "name": "Pipeline",
+      "litersPerMinute": 360000,
+      "buildable": "_base_pipeline_straight",
+      "complexityLimit": 600,
+      "litersPerMinuteOverComplexityLimit": 36000.0,
+      "basis": "template"
+    }
+  ],
+  "miners": [
+    {
+      "id": "_base_drone_miner_i",
+      "name": "Drone Miner I",
+      "type": "DroneMiner",
+      "outputs": [
+        {
+          "itemId": "_base_ore_mineral_rock",
+          "perMinute": 60.0
+        },
+        {
+          "itemId": "_base_rubble_ignium",
+          "perMinute": 60.0
+        },
+        {
+          "itemId": "_base_rubble_technum",
+          "perMinute": 60.0
+        },
+        {
+          "itemId": "_base_rubble_xenoferrite",
+          "perMinute": 60.0
+        }
+      ],
+      "details": {
+        "miningSpeed": 60,
+        "droneCount": 4,
+        "itemCapacityPerDrone": 4,
+        "oreSearchRadius": 6
+      },
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_drone_miner_ii",
+      "name": "Drone Miner II",
+      "type": "DroneMiner",
+      "outputs": [
+        {
+          "itemId": "_base_ore_mineral_rock",
+          "perMinute": 90.0
+        },
+        {
+          "itemId": "_base_rubble_ignium",
+          "perMinute": 90.0
+        },
+        {
+          "itemId": "_base_rubble_technum",
+          "perMinute": 90.0
+        },
+        {
+          "itemId": "_base_rubble_xenoferrite",
+          "perMinute": 90.0
+        }
+      ],
+      "details": {
+        "miningSpeed": 40,
+        "droneCount": 4,
+        "itemCapacityPerDrone": 6,
+        "oreSearchRadius": 6
+      },
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_ore_vein_miner_i",
+      "name": "Ore Vein Miner",
+      "type": "OreVeinMiner",
+      "outputs": [
+        {
+          "itemId": "_base_rubble_ignium",
+          "perMinute": 160.0
+        },
+        {
+          "itemId": "_base_ore_mineral_rock",
+          "perMinute": 160.0
+        },
+        {
+          "itemId": "_base_rubble_technum",
+          "perMinute": 160.0
+        },
+        {
+          "itemId": "_base_rubble_telluxite",
+          "perMinute": 160.0
+        },
+        {
+          "itemId": "_base_rubble_xenoferrite",
+          "perMinute": 160.0
+        }
+      ],
+      "details": {
+        "ticksPerOre": 22.5,
+        "coreMiningFluid": [
+          {
+            "vein": "_base_ore_vein_template_ignium",
+            "item": "_base_rubble_ignium",
+            "element": "_base_fracking_liquid_i",
+            "litersPerMinute": 150
+          },
+          {
+            "vein": "_base_ore_vein_template_mineral_rock",
+            "item": "_base_ore_mineral_rock",
+            "element": "_base_fracking_liquid_i",
+            "litersPerMinute": 150
+          },
+          {
+            "vein": "_base_ore_vein_template_technum",
+            "item": "_base_rubble_technum",
+            "element": "_base_fracking_liquid_i",
+            "litersPerMinute": 150
+          },
+          {
+            "vein": "_base_ore_vein_template_telluxite",
+            "item": "_base_rubble_telluxite",
+            "element": "_base_fracking_liquid_i",
+            "litersPerMinute": 150
+          },
+          {
+            "vein": "_base_ore_vein_template_xenoferrite",
+            "item": "_base_rubble_xenoferrite",
+            "element": "_base_fracking_liquid_i",
+            "litersPerMinute": 150
+          }
+        ]
+      },
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_pipe_intake_i",
+      "name": "Liquid Intake",
+      "type": "PipeIntake",
+      "outputs": [
+        {
+          "itemId": "_base_water",
+          "perMinute": 30000.0
+        }
+      ],
+      "details": {
+        "litersPerSecond": 500,
+        "pipeType": "_base_pipe"
+      },
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_pipeline_intake_i",
+      "name": "Liquid Intake (Pipeline)",
+      "type": "PipeIntake",
+      "outputs": [
+        {
+          "itemId": "_base_water",
+          "perMinute": 180000.0
+        }
+      ],
+      "details": {
+        "litersPerSecond": 3000,
+        "pipeType": "_base_pipeline"
+      },
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_pumpjack_i",
+      "name": "Pumpjack I",
+      "type": "Pumpjack",
+      "outputs": [
+        {
+          "itemId": "_base_olumite",
+          "perMinute": 1800.0
+        }
+      ],
+      "research": "pumpjack",
+      "details": {
+        "litersPerSecond": 30,
+        "maxDrillDepth": 500
+      },
+      "basis": "ui-formula"
+    }
+  ],
+  "power": {
+    "_base_air_intake_1": 1400,
+    "_base_drone_miner_i": 50,
+    "_base_drone_miner_ii": 100,
+    "_base_endless_miner_crystals_i": 500,
+    "_base_endless_miner_scrap_i": 500,
+    "_base_hot_air_stove_base_energy_1": 5000,
+    "_base_ore_vein_miner_i": 500,
+    "_base_pumpjack_i": 200,
+    "_base_research_entity": 200
+  },
+  "pendingMiners": [
+    {
+      "id": "_base_endless_miner_crystals_i",
+      "name": "Xeno-Crystal-Extractor",
+      "type": "EndlessMiner",
+      "item": "_base_crystal_i",
+      "ticksPerItem": 360,
+      "powerCoreSlots": 5,
+      "speedIncreasePerPowerCore": 1,
+      "perMinuteAtSpeed1": 10.0,
+      "reason": "speed without/with power cores is set natively (open_questions.md: Endless Miner)"
+    },
+    {
+      "id": "_base_endless_miner_scrap_i",
+      "name": "Xeno-Scrap-Extractor",
+      "type": "EndlessMiner",
+      "item": "_base_alien_scrap_i",
+      "ticksPerItem": 720,
+      "powerCoreSlots": 5,
+      "speedIncreasePerPowerCore": 1,
+      "perMinuteAtSpeed1": 5.0,
+      "reason": "speed without/with power cores is set natively (open_questions.md: Endless Miner)"
+    }
+  ],
+  "loaders": [
+    {
+      "id": "_base_loader_1st_i",
+      "name": "Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": false,
+      "machineToMachine": false,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_1st_i_filter",
+      "name": "Filter Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": true,
+      "machineToMachine": false,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_2nd_i",
+      "name": "Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": false,
+      "machineToMachine": false,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_2nd_i_filter",
+      "name": "Filter Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": true,
+      "machineToMachine": false,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_3rd_i",
+      "name": "Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": false,
+      "machineToMachine": false,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_3rd_i_filter",
+      "name": "Filter Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": true,
+      "machineToMachine": false,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_4th_i",
+      "name": "Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": false,
+      "machineToMachine": false,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_4th_i_filter",
+      "name": "Filter Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": true,
+      "machineToMachine": false,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_machine_1st_i",
+      "name": "Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": false,
+      "machineToMachine": true,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_machine_1st_i_filter",
+      "name": "Filter Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": true,
+      "machineToMachine": true,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_machine_2nd_i",
+      "name": "Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": false,
+      "machineToMachine": true,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_machine_2nd_i_filter",
+      "name": "Filter Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": true,
+      "machineToMachine": true,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_machine_3rd_i",
+      "name": "Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": false,
+      "machineToMachine": true,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_machine_3rd_i_filter",
+      "name": "Filter Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": true,
+      "machineToMachine": true,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_machine_4th_i",
+      "name": "Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": false,
+      "machineToMachine": true,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_loader_machine_4th_i_filter",
+      "name": "Filter Loader",
+      "itemsPerMinute": 1800.0,
+      "ticksPerAction": 2,
+      "isFilter": true,
+      "machineToMachine": true,
+      "basis": "ui-formula"
+    }
+  ],
+  "freightElevators": [
+    {
+      "id": "_base_freight_elevator_i_bottom",
+      "name": "Freight Elevator I",
+      "itemsPerMinute": 320.0,
+      "speedPerTick": 4,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_freight_elevator_i_top",
+      "name": "Freight Elevator I",
+      "itemsPerMinute": 320.0,
+      "speedPerTick": 4,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_freight_elevator_ii_bottom",
+      "name": "Freight Elevator II",
+      "itemsPerMinute": 640.0,
+      "speedPerTick": 8,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_freight_elevator_ii_top",
+      "name": "Freight Elevator II",
+      "itemsPerMinute": 640.0,
+      "speedPerTick": 8,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_freight_elevator_iii_bottom",
+      "name": "Freight Elevator III",
+      "itemsPerMinute": 1280.0,
+      "speedPerTick": 16,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_freight_elevator_iii_top",
+      "name": "Freight Elevator III",
+      "itemsPerMinute": 1280.0,
+      "speedPerTick": 16,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_freight_elevator_iv_bottom",
+      "name": "Freight Elevator IV",
+      "itemsPerMinute": 2560.0,
+      "speedPerTick": 32,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_freight_elevator_iv_top",
+      "name": "Freight Elevator IV",
+      "itemsPerMinute": 2560.0,
+      "speedPerTick": 32,
+      "basis": "ui-formula"
+    }
+  ],
+  "resourceConverters": [
+    {
+      "id": "_base_air_intake_1",
+      "name": "Air Intake",
+      "inputsPerMinute": [],
+      "outputsPerMinute": [
+        {
+          "element": "_base_air",
+          "litersPerMinute": 27000.0
+        }
+      ],
+      "speedModules": [
+        {
+          "module": "_base_air_intake_vent_1",
+          "speedBonus": 1,
+          "ignoredModules": 2,
+          "min": 2,
+          "max": 7
+        }
+      ],
+      "configurations": [
+        {
+          "modules": 2,
+          "speed": 1.0
+        },
+        {
+          "modules": 3,
+          "speed": 2.0
+        },
+        {
+          "modules": 4,
+          "speed": 3.0
+        },
+        {
+          "modules": 5,
+          "speed": 4.0
+        },
+        {
+          "modules": 6,
+          "speed": 5.0
+        },
+        {
+          "modules": 7,
+          "speed": 6.0
+        }
+      ],
+      "powerKW": 1400,
+      "adjacencyPowerDecrease": null,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_hot_air_stove_base_energy_1",
+      "name": "Hot Air Stove",
+      "inputsPerMinute": [
+        {
+          "element": "_base_air",
+          "litersPerMinute": 54000.0
+        }
+      ],
+      "outputsPerMinute": [
+        {
+          "element": "_base_hot_air",
+          "litersPerMinute": 54000.0
+        }
+      ],
+      "speedModules": [
+        {
+          "module": "_base_hot_air_stove_tower_1",
+          "speedBonus": 0.2,
+          "ignoredModules": 1,
+          "min": 1,
+          "max": 6
+        }
+      ],
+      "configurations": [
+        {
+          "modules": 1,
+          "speed": 1.0
+        },
+        {
+          "modules": 2,
+          "speed": 1.2
+        },
+        {
+          "modules": 3,
+          "speed": 1.4
+        },
+        {
+          "modules": 4,
+          "speed": 1.6
+        },
+        {
+          "modules": 5,
+          "speed": 1.8
+        },
+        {
+          "modules": 6,
+          "speed": 2.0
+        }
+      ],
+      "powerKW": 5000,
+      "adjacencyPowerDecrease": 0.25,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_npp_steam_generator_base",
+      "name": "Steam Generator",
+      "inputsPerMinute": [
+        {
+          "element": "_base_npp_reactor_compound_energized",
+          "litersPerMinute": 180000.0
+        },
+        {
+          "element": "_base_water",
+          "litersPerMinute": 90000.0
+        }
+      ],
+      "outputsPerMinute": [
+        {
+          "element": "_base_npp_steam_high_pressure",
+          "litersPerMinute": 360000.0
+        },
+        {
+          "element": "_base_npp_reactor_compound_depleted",
+          "litersPerMinute": 180000.0
+        }
+      ],
+      "speedModules": [],
+      "configurations": [],
+      "powerKW": 0,
+      "adjacencyPowerDecrease": null,
+      "basis": "ui-formula"
+    }
+  ],
+  "boilers": [
+    {
+      "id": "_base_boiler_i",
+      "name": "Boiler",
+      "input": {
+        "element": "_base_water",
+        "litersPerMinute": 1200.0
+      },
+      "output": {
+        "element": "_base_steam",
+        "litersPerMinute": 3600.0
+      },
+      "fuelKW": 3600,
+      "basis": "ui-formula"
+    }
+  ],
+  "generators": [
+    {
+      "id": "_base_biomass_burner",
+      "name": "Biomass Burner",
+      "type": "LvgGenerator",
+      "outputKW": 600,
+      "efficiency": 0.7,
+      "lockedItem": "_base_biomass",
+      "input": null,
+      "residual": null,
+      "basis": "template"
+    },
+    {
+      "id": "_base_burner_generator_lvg",
+      "name": "Burner Generator",
+      "type": "LvgGenerator",
+      "outputKW": 1800,
+      "efficiency": 0.8,
+      "lockedItem": null,
+      "input": null,
+      "residual": null,
+      "basis": "template"
+    },
+    {
+      "id": "_base_npp_cooling_tower_base",
+      "name": "Cooling Tower",
+      "type": "NPP_CoolingTower",
+      "outputKW": null,
+      "efficiency": null,
+      "input": {
+        "element": "_base_npp_steam_exhaust",
+        "litersPerMinute": 180000.0
+      },
+      "residual": null,
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_npp_reactor_base",
+      "name": "Xeno Reactor",
+      "type": "NPP_Reactor",
+      "outputKW": null,
+      "efficiency": null,
+      "input": {
+        "element": "_base_npp_reactor_fuel_mix",
+        "litersPerMinute": 43200.0
+      },
+      "residual": null,
+      "output": {
+        "element": "_base_npp_reactor_compound_energized",
+        "litersPerMinute": 180000.0
+      },
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_npp_steam_turbine_base",
+      "name": "High-Pressure Turbine",
+      "type": "NPP_SteamTurbine",
+      "outputKW": 36000,
+      "efficiency": 1,
+      "input": {
+        "element": "_base_npp_steam_high_pressure",
+        "litersPerMinute": 36000.0
+      },
+      "residual": {
+        "element": "_base_npp_steam_exhaust",
+        "litersPerMinute": 36000.0
+      },
+      "basis": "ui-formula"
+    },
+    {
+      "id": "_base_solar_panel_i",
+      "name": "Solar Panel (Small)",
+      "type": "SolarPanel",
+      "outputKW": 300,
+      "outputMinKW": 100,
+      "efficiency": null,
+      "input": null,
+      "residual": null,
+      "basis": "template"
+    },
+    {
+      "id": "_base_solar_panel_ii",
+      "name": "Solar Panel (Large)",
+      "type": "SolarPanel",
+      "outputKW": 650,
+      "outputMinKW": 650,
+      "efficiency": null,
+      "input": null,
+      "residual": null,
+      "basis": "template"
+    },
+    {
+      "id": "_base_turbine_i",
+      "name": "Steam Turbine",
+      "type": "BurnerGenerator",
+      "outputKW": 3600,
+      "efficiency": 1,
+      "input": {
+        "element": "_base_steam",
+        "litersPerMinute": 3600.0
+      },
+      "residual": null,
+      "basis": "ui-formula"
+    }
+  ],
+  "frackingTowers": [
+    {
+      "id": "_base_fracking_tower_1",
+      "name": "Fracking Tower Base",
+      "towerModule": "_base_fracking_tower_tower_1",
+      "towers": {
+        "min": 1,
+        "max": 5
+      },
+      "inputElements": [
+        "_base_fracking_liquid_i"
+      ],
+      "consumptionPerOreVeinMiner": [
+        {
+          "vein": "_base_ore_vein_template_ignium",
+          "element": "_base_fracking_liquid_i",
+          "litersPerMinute": 150
+        },
+        {
+          "vein": "_base_ore_vein_template_mineral_rock",
+          "element": "_base_fracking_liquid_i",
+          "litersPerMinute": 150
+        },
+        {
+          "vein": "_base_ore_vein_template_technum",
+          "element": "_base_fracking_liquid_i",
+          "litersPerMinute": 150
+        },
+        {
+          "vein": "_base_ore_vein_template_telluxite",
+          "element": "_base_fracking_liquid_i",
+          "litersPerMinute": 150
+        },
+        {
+          "vein": "_base_ore_vein_template_xenoferrite",
+          "element": "_base_fracking_liquid_i",
+          "litersPerMinute": 150
+        }
+      ],
+      "litersPerMinutePerTower": 7500.0,
+      "configurations": [
+        {
+          "towers": 1,
+          "litersPerMinute": 7500.0,
+          "powerKW": 500.0
+        },
+        {
+          "towers": 2,
+          "litersPerMinute": 15000.0,
+          "powerKW": 1000.0
+        },
+        {
+          "towers": 3,
+          "litersPerMinute": 22500.0,
+          "powerKW": 1500.0
+        },
+        {
+          "towers": 4,
+          "litersPerMinute": 30000.0,
+          "powerKW": 2000.0
+        },
+        {
+          "towers": 5,
+          "litersPerMinute": 37500.0,
+          "powerKW": 2500.0
+        }
+      ],
+      "basis": "ui-formula"
+    }
+  ],
+  "powerDemandOverrides": {
+    "_base_air_intake_1": {
+      "kw": 1400,
+      "field": "resourceConverter_powerConsumption_kjPerSec"
+    },
+    "_base_hot_air_stove_base_energy_1": {
+      "kw": 5000,
+      "field": "resourceConverter_powerConsumption_kjPerSec"
+    },
+    "_base_research_entity": {
+      "kw": 200,
+      "field": "researchEntity_powerDemand_kjPerSecond_data"
+    }
+  },
+  "blastFurnace": {
+    "furnaces": [
+      {
+        "id": "_base_blast_furnace_base_1",
+        "name": "Blast Furnace",
+        "speedModifier": 1,
+        "speedIncreasePerOptionalTower": 0.25,
+        "towerModule": "_base_blast_furnace_module_tower_1",
+        "towers": {
+          "min": 1,
+          "max": 5
+        },
+        "hotAir": {
+          "element": "_base_hot_air",
+          "litersPerMinuteBase": 216000.0,
+          "increasePerOptionalTower": 0.125
+        },
+        "outputMultiplier": 4,
+        "temperature": {
+          "min": 1500,
+          "optimal": 2000,
+          "speedAtMin": 0.5,
+          "heatGainPerSecond": 6.0,
+          "maxHeatLossPerSecond": 6.0
+        },
+        "configurations": [
+          {
+            "towers": 1,
+            "speed": 1.0,
+            "hotAirLitersPerMinute": 216000.0
+          },
+          {
+            "towers": 2,
+            "speed": 1.25,
+            "hotAirLitersPerMinute": 243000.0
+          },
+          {
+            "towers": 3,
+            "speed": 1.5,
+            "hotAirLitersPerMinute": 270000.0
+          },
+          {
+            "towers": 4,
+            "speed": 1.75,
+            "hotAirLitersPerMinute": 297000.0
+          },
+          {
+            "towers": 5,
+            "speed": 2.0,
+            "hotAirLitersPerMinute": 324000.0
+          }
+        ],
+        "powerKW": 0,
+        "basis": "ui-formula"
+      }
+    ],
+    "modes": [
+      {
+        "identifier": "_base_bfm_te",
+        "name": "Technum",
+        "researchedBy": null,
+        "inputsPerMinute": [
+          {
+            "item": "_base_ore_technum",
+            "perMinute": 640
+          },
+          {
+            "item": "_base_coked_ignium",
+            "perMinute": 320
+          },
+          {
+            "item": "_base_ore_mineral_rock",
+            "perMinute": 128
+          }
+        ],
+        "fluidOutputsPerMinute": [
+          {
+            "element": "_base_molten_te",
+            "litersPerMinute": 5760
+          },
+          {
+            "element": "_base_bf_slag",
+            "litersPerMinute": 640
+          }
+        ],
+        "wasteGas": {
+          "element": "_base_waste_gas",
+          "amount": 12,
+          "unit": null
+        },
+        "slagOnShutdown": "_base_bf_slag"
+      },
+      {
+        "identifier": "_base_bfm_xf",
+        "name": "Xenoferrite",
+        "researchedBy": null,
+        "inputsPerMinute": [
+          {
+            "item": "_base_ore_xenoferrite",
+            "perMinute": 640
+          },
+          {
+            "item": "_base_coked_ignium",
+            "perMinute": 320
+          },
+          {
+            "item": "_base_ore_mineral_rock",
+            "perMinute": 128
+          }
+        ],
+        "fluidOutputsPerMinute": [
+          {
+            "element": "_base_molten_xf",
+            "litersPerMinute": 5760
+          },
+          {
+            "element": "_base_bf_slag",
+            "litersPerMinute": 640
+          }
+        ],
+        "wasteGas": {
+          "element": "_base_waste_gas",
+          "amount": 12,
+          "unit": null
+        },
+        "slagOnShutdown": "_base_bf_slag"
+      }
+    ]
+  },
+  "constants": {
+    "ticksPerMinute": 3600,
+    "conveyorSlotLength": 90,
+    "conveyorItemLength": 45,
+    "pipeComplexityDivisor": 10
+  }
+}

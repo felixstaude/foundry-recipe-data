@@ -1,0 +1,23 @@
+{
+  "latest": "v0.6.0.29665",
+  "versions": [
+    {
+      "version": "v0.6.0.26518",
+      "gameVersion": "0.6.0.26518",
+      "steamBuildId": "23077581",
+      "channel": "stable",
+      "title": "Update 4",
+      "description": "Rails & Reactors",
+      "generatedAt": "2026-11-01T20:36:48+00:00"
+    },
+    {
+      "version": "v0.6.0.29665",
+      "gameVersion": "0.6.0.29665",
+      "steamBuildId": "27308550",
+      "channel": "beta",
+      "title": "Update 5",
+      "description": "Experimental Branch",
+      "generatedAt": "2026-12-13T13:36:45+00:00"
+    }
+  ]
+}

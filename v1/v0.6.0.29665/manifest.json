@@ -1,0 +1,250 @@
+{
+  "schemaVersion": "1.4",
+  "gameVersion": "0.6.0.29665",
+  "steamBuildId": "27308550",
+  "steamBranch": "experimental_update5",
+  "channel": "beta",
+  "title": "Update 5",
+  "description": "Experimental Branch",
+  "unityVersion": "2022.3.51f1",
+  "generatedAt": "2026-12-13T13:36:45+00:00",
+  "generator": "foundry-export 1.0.0",
+  "templateSource": "StreamingAssets/Templates",
+  "previousVersion": "v0.6.0.29069",
+  "languages": [
+    "af",
+    "cs",
+    "de",
+    "en",
+    "es-419",
+    "es-ES",
+    "fr",
+    "hu",
+    "it",
+    "ja",
+    "ko",
+    "pl",
+    "pt-BR",
+    "pt-PT",
+    "ro",
+    "ru",
+    "tr",
+    "uk",
+    "zh-CN"
+  ],
+  "warnings": [
+    "assembly line type _base_al_small: no building has this type - 18 objects without throughput",
+    "code-changed: Assembly-CSharp.dll differs from v0.6.0.29069 - decompile and run extractor/tools/check_code_constants.py",
+    "code-changed: Channel3.dll differs from v0.6.0.29069 - decompile and run extractor/tools/check_code_constants.py",
+    "code-changed: FoundryNative.dll differs from v0.6.0.29069 - native simulation - run extractor/tools/check_native_constants.py (UPDATE.md step g)",
+    "code-changed: Main.dll differs from v0.6.0.29069 - decompile and run extractor/tools/check_code_constants.py",
+    "recipe _base_pipe_adapter: no machine accepts tags ['character']",
+    "recipes use undefined crafting tag base_station (listed with definedInGame false)",
+    "source: Templates/PlanetTemplate/_base_u_home.yaml line 5 is not valid YAML - value '-' read as string",
+    "source: Templates/PlanetTemplate/_base_u_trading_platform.yaml line 5 is not valid YAML - value '-' read as string",
+    "source: Templates/SkyPlatformUpgradeTemplate: 11 unquoted value(s) contain \" #\" - YAML reads the rest as a comment, the value is truncated (e.g. _base_fuel_depot_02.yaml:3)"
+  ],
+  "templateCounts": {
+    "AchievementDatabaseTemplate": 8,
+    "AssemblyLineObjectTemplate": 27,
+    "AssemblyLineProducerActionTemplate": 178,
+    "AssemblyLineTypeTemplate": 2,
+    "BiomeGridTemplate": 4,
+    "BiomeLayerTemplate": 29,
+    "BiomeTemplate": 6,
+    "BlastFurnaceModeTemplate": 2,
+    "BuildableObjectConversionGroup": 9,
+    "BuildableObjectTemplate": 598,
+    "CaveTemplate": 2,
+    "CharacterTemplate": 1,
+    "CompanyLogoTemplate": 16,
+    "CompanyRankTemplate": 20,
+    "CompetitorTemplate": 28,
+    "CraftingRecipe": 349,
+    "CraftingRecipeCategory": 8,
+    "CraftingRecipeRowGroup": 62,
+    "CraftingTag": 17,
+    "CreativeModeCategoryTemplate": 19,
+    "CritterTemplate": 7,
+    "DataSignalTemplate": 48,
+    "ElementTemplate": 28,
+    "ExplorationUnlockCategoryTemplate": 7,
+    "ExplorationUnlockTemplate": 59,
+    "GalaxyTemplate": 1,
+    "IndustryTemplate": 8,
+    "InfoDatabaseCategoryTemplate": 4,
+    "InfoDatabaseTemplate": 79,
+    "ItemCategoryTemplate": 5,
+    "ItemTemplate": 518,
+    "LiquidTemplate": 2,
+    "MapColorPriority": 14,
+    "MaterialLocTemplate": 2,
+    "NoiseTemplate": 22,
+    "OreVeinTemplate": 5,
+    "PipeTypeTemplate": 2,
+    "PlanetTemplate": 49,
+    "PortraitTemplate": 2,
+    "QuestTemplate": 26,
+    "ResearchTemplate": 177,
+    "ReservoirTemplate": 1,
+    "SalesItemCategoryTemplate": 6,
+    "SectorTemplate": 17,
+    "SessionSettingsCategoryTemplate": 3,
+    "SessionSettingsTemplate": 11,
+    "ShortRangeScannerGroupTemplate": 7,
+    "SkinGroupTemplate": 2,
+    "SkinTemplate": 4,
+    "SkyPlatformCategoryTemplate": 15,
+    "SkyPlatformUpgradeTemplate": 139,
+    "SpaceShipCategoryTemplate": 1,
+    "SpaceShipTemplate": 4,
+    "SpecialWorldObjectTemplate": 4,
+    "StartingPlanetTemplate": 5,
+    "StationInteriorTemplate": 2,
+    "TerrainBlockScratchGroup": 35,
+    "TerrainBlockType": 59,
+    "TerrainSingletonTemplate": 1,
+    "TestTemplate": 1,
+    "TipOfTheDayContainerTemplate": 1,
+    "TrainSignalTemplate": 2,
+    "TrainTrackAutomaticTemplateSet": 6,
+    "TrainTrackVoxelDataContainer": 14,
+    "TrainVehicleTemplate": 3,
+    "UIPresetTemplate": 1,
+    "VoiceLineTemplate": 93,
+    "WorkstationEffectTagTemplate": 12
+  },
+  "codeHashes": {
+    "Main.dll": "faa91f815f30b825b56fbe1d4ef7b5d86d58d8f232e30041eeae73482d2ca9b8",
+    "Channel3.dll": "59a509af245e7c78a2817e9ccf48e6b6df149ff0838cb5fe67bf7ed6d4ddc336",
+    "Assembly-CSharp.dll": "cabe0467ed4b27cb47705b44dfa23a8b283df50d079380be212a6548de089c9b",
+    "FoundryNative.dll": "67f23ae3b48143b1f3261c722108eebbf7ec44f36559a0b9fa2701be17dba7dc"
+  },
+  "schemaHashes": {
+    "assembly_line.schema.json": "cd1f0f19e07ec2a676e0ece53f642cf34c6ecd013939769e723924a3d4b9ac10",
+    "crafting_tags.schema.json": "6569ee6b31000349d17bd71ce5a6c7cce18ed4f065b219d62eef7609f03028e1",
+    "elements.schema.json": "d3ce24a0c6282ca39aea832900e078c7c98eb4129523d2afa901a89dcaed24e9",
+    "items.schema.json": "9cebb2bf5f517a82f8a69701f41b3b9f1aa385f9d57b17bd7b3e5f8e71caafc6",
+    "localization.schema.json": "d2db13994f42a6d5199d69471830331f9003eaa3f520717408f9c16d1cbe6403",
+    "logistics.schema.json": "d56dce66ff241199d0ba1448372985a69f37fe062a72dbe3708ac23dd61b9060",
+    "machines.schema.json": "b3add9d9578a4ee4eeb0930f87811011436cf622eba2562240619a596826d6b2",
+    "manifest.schema.json": "2a83238096851bac5f076c68897616b14b0d0f3586e55d398f188038847423db",
+    "recipes.schema.json": "6277fe59835682a11f6279fd21aaa65d3818928a3201cfeecb94facb57c25bb5",
+    "research.schema.json": "57f16cf27cb07313fec6d954e8688c38521ac9e34401c314bd738a10e8d80c10",
+    "template_fields.schema.json": "0d7bd8cfa4d069239a42710329b5963726f277cb03766e45979142610ff0d80b"
+  },
+  "files": {
+    "items.json": {
+      "count": 518,
+      "sha256": "651c4840b91c00c7ec52defb498ee326658661982217a32b9261ac3fe7d52db8"
+    },
+    "elements.json": {
+      "count": 28,
+      "sha256": "1597adc35f1e5f86dde16b9a55e7a59b811ca0421ab47cc1efe70bc22b0c79b0"
+    },
+    "crafting_tags.json": {
+      "count": 18,
+      "sha256": "1d2af35eec7a795df69d105875c8df4ba9b690c5a6877e53547ce9acca3e95c6"
+    },
+    "recipes.json": {
+      "count": 349,
+      "sha256": "addb34ea373c2912253762c0f07d64b5067eb3360ecf351e2104f1fc4ffb6bdd"
+    },
+    "machines.json": {
+      "count": 598,
+      "sha256": "7b473be7f105f449971132ca198eff6a5e5e79a94b94515ece1a741a4ff7a83d"
+    },
+    "research.json": {
+      "count": 177,
+      "sha256": "91e87253004676105a70fced373e296d4d42641c76cf76c88c4eb493cfd03413"
+    },
+    "assembly_line.json": {
+      "count": 27,
+      "sha256": "b3d37d0d26da0e37476c944aab23e5ea4c83e70e95608c997dcab7f6e5243e5b"
+    },
+    "logistics.json": {
+      "count": 12,
+      "sha256": "71a77cb6551b2842e4d67ae9b2a40a15b73fcf6486f4eeb361707f228a4f615c"
+    },
+    "template_fields.json": {
+      "count": 69,
+      "sha256": "ff93917b8c674246ac78e93c22ae1bd8ce024d782d09cc71c91378dfcaeb6b6e"
+    },
+    "localization/af.json": {
+      "count": 2468,
+      "sha256": "0fc2f512d156853d023818da654f2ee77a7701b1c8e4a7212c8d1d6c019fe908"
+    },
+    "localization/cs.json": {
+      "count": 2468,
+      "sha256": "dbffeacf1c04df8ba51be57743b14275df65505bb195af3a4dc57cb149b2a427"
+    },
+    "localization/de.json": {
+      "count": 2624,
+      "sha256": "9375af6585411ef241ac3e27abea7da07d5f6b127232d1cdf26d7725bcb20a7f"
+    },
+    "localization/en.json": {
+      "count": 2624,
+      "sha256": "ae712a39dddb6d630ab1c880b87adfdfbcf2f3ce51320146acc0dcc30072fac4"
+    },
+    "localization/es-419.json": {
+      "count": 2624,
+      "sha256": "2169f02eb765abadfc0fe379dfa9253aa11076bca1ede1f5c2acdd141b0ffc38"
+    },
+    "localization/es-ES.json": {
+      "count": 2624,
+      "sha256": "e1f3a5effae59c4c7c17294b1215aa4430d2d2fc058f8519dfe819156d8054c6"
+    },
+    "localization/fr.json": {
+      "count": 2624,
+      "sha256": "d645e64269bd2dd87ef288a90a7ad29c31b612d1643efb6bf56e0a390032e10e"
+    },
+    "localization/hu.json": {
+      "count": 2468,
+      "sha256": "c4211a7c4f886cf92f60854f6e5569d843a16c325053ca58adb70c8cbcb05232"
+    },
+    "localization/it.json": {
+      "count": 2468,
+      "sha256": "ee76648acdab6dc665b857cbc83dd2029ec3f143be1ab1c72757897574d24f10"
+    },
+    "localization/ja.json": {
+      "count": 2624,
+      "sha256": "62ef752228d9bedc04f8557d8126a6f8e997260c2f634ccfd2b37683389bc72e"
+    },
+    "localization/ko.json": {
+      "count": 2468,
+      "sha256": "cb5a66889b239ccb7d0ed06c4c1d67e847c2edcf1e0d20ea360c135a9eac676a"
+    },
+    "localization/pl.json": {
+      "count": 2624,
+      "sha256": "1747bf90cb35176628c8b7ed154f16ca6fcc1aa89699e216691df0281023bc90"
+    },
+    "localization/pt-BR.json": {
+      "count": 2468,
+      "sha256": "02e47370caf953b15ee9d462269ccc8a1ca6b8b6aecec761e5a7245ca47f59bb"
+    },
+    "localization/pt-PT.json": {
+      "count": 2468,
+      "sha256": "ff597a8065c408b3f0a0cd6d4ed393deb8dc27bc86c39af0441aa2b853b6076b"
+    },
+    "localization/ro.json": {
+      "count": 2468,
+      "sha256": "c6c92709662b7488e12d007752746a5ddac5f1c77d87f2fe2d75c0accda8e7de"
+    },
+    "localization/ru.json": {
+      "count": 2624,
+      "sha256": "c9659c02f844e8958ee6f483d5f25358a109f3580f9065d3c3fcf4e4f0ee0d27"
+    },
+    "localization/tr.json": {
+      "count": 2468,
+      "sha256": "34b3f3c57a1f1ca0bfc2e0a34a96b3408ddb9fe61a90cd9e08dd4b2c9508b2c7"
+    },
+    "localization/uk.json": {
+      "count": 2468,
+      "sha256": "b5d287752652ee43192c6b9cca19a0451d7bf1d56091258788860f571757d119"
+    },
+    "localization/zh-CN.json": {
+      "count": 2624,
+      "sha256": "19317731dd9218841a54f1ac4ab4c3764e06f4acaa5f80186e7f974cfd92c6db"
+    }
+  }
+}
