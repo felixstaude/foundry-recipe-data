@@ -1,0 +1,730 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "foundry-data/logistics@1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "foundry-data/logistics@1"
+    },
+    "gameVersion": {
+      "type": "string"
+    },
+    "steamBuildId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "count": {
+      "type": "integer"
+    },
+    "belts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "itemsPerMinute": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "slotsPerTick": {
+            "type": "integer"
+          },
+          "basis": {
+            "enum": [
+              "template",
+              "ui-formula"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "itemsPerMinute",
+          "slotsPerTick",
+          "basis"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pipes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "litersPerMinute": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "buildable": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "complexityLimit": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "litersPerMinuteOverComplexityLimit": {
+            "type": "number"
+          },
+          "basis": {
+            "enum": [
+              "template",
+              "ui-formula"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "litersPerMinute",
+          "buildable",
+          "complexityLimit",
+          "litersPerMinuteOverComplexityLimit",
+          "basis"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "miners": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "itemId": {
+                  "type": "string"
+                },
+                "perMinute": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "itemId",
+                "perMinute"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "research": {
+            "enum": [
+              "mining",
+              "pumpjack"
+            ]
+          },
+          "details": {
+            "type": "object"
+          },
+          "basis": {
+            "enum": [
+              "template",
+              "ui-formula"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "outputs",
+          "details",
+          "basis"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "power": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "loaders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "itemsPerMinute": {
+            "type": "number"
+          },
+          "ticksPerAction": {
+            "type": "number"
+          },
+          "isFilter": {
+            "type": "boolean"
+          },
+          "machineToMachine": {
+            "type": "boolean"
+          },
+          "basis": {
+            "enum": [
+              "template",
+              "ui-formula"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "itemsPerMinute",
+          "ticksPerAction",
+          "isFilter",
+          "machineToMachine",
+          "basis"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "freightElevators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "itemsPerMinute": {
+            "type": "number"
+          },
+          "speedPerTick": {
+            "type": "integer"
+          },
+          "basis": {
+            "enum": [
+              "template",
+              "ui-formula"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "itemsPerMinute",
+          "speedPerTick",
+          "basis"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "resourceConverters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "inputsPerMinute",
+          "outputsPerMinute",
+          "configurations",
+          "powerKW",
+          "basis"
+        ]
+      }
+    },
+    "boilers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "input",
+          "output",
+          "fuelKW",
+          "basis"
+        ]
+      }
+    },
+    "generators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type",
+          "outputKW",
+          "basis"
+        ]
+      }
+    },
+    "frackingTowers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "inputElements",
+          "consumptionPerOreVeinMiner",
+          "configurations",
+          "basis"
+        ]
+      }
+    },
+    "powerDemandOverrides": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "kw": {
+            "type": "number"
+          },
+          "field": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kw",
+          "field"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pendingMiners": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type",
+          "reason"
+        ]
+      }
+    },
+    "blastFurnace": {
+      "type": "object",
+      "properties": {
+        "furnaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "speedModifier": {
+                "type": "number"
+              },
+              "speedIncreasePerOptionalTower": {
+                "type": "number"
+              },
+              "towerModule": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "towers": {
+                "type": "object",
+                "properties": {
+                  "min": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "max": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "min",
+                  "max"
+                ],
+                "additionalProperties": false
+              },
+              "hotAir": {
+                "type": "object",
+                "properties": {
+                  "element": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "litersPerMinuteBase": {
+                    "type": "number"
+                  },
+                  "increasePerOptionalTower": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "element",
+                  "litersPerMinuteBase",
+                  "increasePerOptionalTower"
+                ],
+                "additionalProperties": false
+              },
+              "outputMultiplier": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "temperature": {
+                "type": "object",
+                "properties": {
+                  "min": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "optimal": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "speedAtMin": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "heatGainPerSecond": {
+                    "type": "number"
+                  },
+                  "maxHeatLossPerSecond": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "min",
+                  "optimal",
+                  "speedAtMin",
+                  "heatGainPerSecond",
+                  "maxHeatLossPerSecond"
+                ],
+                "additionalProperties": false
+              },
+              "configurations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "towers": {
+                      "type": "integer"
+                    },
+                    "speed": {
+                      "type": "number"
+                    },
+                    "hotAirLitersPerMinute": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "towers",
+                    "speed",
+                    "hotAirLitersPerMinute"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "powerKW": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "basis": {
+                "enum": [
+                  "template",
+                  "ui-formula"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "speedModifier",
+              "speedIncreasePerOptionalTower",
+              "towerModule",
+              "towers",
+              "hotAir",
+              "outputMultiplier",
+              "temperature",
+              "configurations",
+              "powerKW",
+              "basis"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "identifier": {
+                "type": "string"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "researchedBy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "inputsPerMinute": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "type": "string"
+                    },
+                    "perMinute": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "item",
+                    "perMinute"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "fluidOutputsPerMinute": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "element": {
+                      "type": "string"
+                    },
+                    "litersPerMinute": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "element",
+                    "litersPerMinute"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "wasteGas": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "element": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "amount": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "unit": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "element",
+                  "amount",
+                  "unit"
+                ],
+                "additionalProperties": false
+              },
+              "slagOnShutdown": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "identifier",
+              "name",
+              "researchedBy",
+              "inputsPerMinute",
+              "fluidOutputsPerMinute",
+              "wasteGas",
+              "slagOnShutdown"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "furnaces",
+        "modes"
+      ],
+      "additionalProperties": false
+    },
+    "constants": {
+      "type": "object",
+      "properties": {
+        "ticksPerMinute": {
+          "type": "integer"
+        },
+        "conveyorSlotLength": {
+          "type": "integer"
+        },
+        "conveyorItemLength": {
+          "type": "integer"
+        },
+        "pipeComplexityDivisor": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ticksPerMinute",
+        "conveyorSlotLength",
+        "conveyorItemLength",
+        "pipeComplexityDivisor"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "gameVersion",
+    "steamBuildId",
+    "count",
+    "belts",
+    "pipes",
+    "miners",
+    "power",
+    "loaders",
+    "freightElevators",
+    "resourceConverters",
+    "boilers",
+    "generators",
+    "frackingTowers",
+    "powerDemandOverrides",
+    "pendingMiners",
+    "blastFurnace",
+    "constants"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "itemAmount": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "item",
+        "amount"
+      ],
+      "additionalProperties": false
+    },
+    "fluidAmount": {
+      "type": "object",
+      "properties": {
+        "element": {
+          "type": "string"
+        },
+        "liters": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "element",
+        "liters"
+      ],
+      "additionalProperties": false
+    },
+    "vec3": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "y": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "z": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
