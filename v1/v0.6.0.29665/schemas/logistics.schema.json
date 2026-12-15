@@ -287,6 +287,161 @@
         ]
       }
     },
+    "batteries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "capacityKJ": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "basis": {
+            "enum": [
+              "template",
+              "ui-formula"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "capacityKJ",
+          "basis"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "solarCycle": {
+      "type": "object",
+      "properties": {
+        "cycleSec": {
+          "type": "number"
+        },
+        "daySec": {
+          "type": "number"
+        },
+        "nightSec": {
+          "type": "number"
+        },
+        "sunriseAtSec": {
+          "type": "number"
+        },
+        "sunAngleDeg": {
+          "type": "object",
+          "properties": {
+            "outputFrom": {
+              "type": "number"
+            },
+            "outputTo": {
+              "type": "number"
+            },
+            "fullOutputFrom": {
+              "type": "number"
+            },
+            "fullOutputTo": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "outputFrom",
+            "outputTo",
+            "fullOutputFrom",
+            "fullOutputTo"
+          ],
+          "additionalProperties": false
+        },
+        "sunSamples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "dayPercentage": {
+                "type": "number"
+              },
+              "angleDeg": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "dayPercentage",
+              "angleDeg"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "rotating": {
+                "type": "boolean"
+              },
+              "profile": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "fullOutputSec": {
+                "type": "number"
+              },
+              "energyPerCycleKJ": {
+                "type": "number"
+              },
+              "averageKW": {
+                "type": "number"
+              },
+              "averageFactor": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "rotating",
+              "profile",
+              "fullOutputSec",
+              "energyPerCycleKJ",
+              "averageKW",
+              "averageFactor"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "basis": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cycleSec",
+        "daySec",
+        "nightSec",
+        "sunriseAtSec",
+        "sunAngleDeg",
+        "sunSamples",
+        "panels",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
     "frackingTowers": {
       "type": "array",
       "items": {
@@ -657,6 +812,7 @@
     "resourceConverters",
     "boilers",
     "generators",
+    "batteries",
     "frackingTowers",
     "powerDemandOverrides",
     "pendingMiners",

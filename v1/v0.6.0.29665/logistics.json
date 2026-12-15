@@ -721,6 +721,89 @@
       "basis": "ui-formula"
     }
   ],
+  "batteries": [
+    {
+      "id": "_base_battery_i",
+      "name": "Battery (Small)",
+      "capacityKJ": 250000,
+      "basis": "template"
+    },
+    {
+      "id": "_base_battery_ii",
+      "name": "Battery (Large)",
+      "capacityKJ": 1000000,
+      "basis": "template"
+    }
+  ],
+  "solarCycle": {
+    "cycleSec": 1800.0,
+    "daySec": 843.75,
+    "nightSec": 956.25,
+    "sunriseAtSec": 590.625,
+    "sunAngleDeg": {
+      "outputFrom": 15.0,
+      "outputTo": 165.0,
+      "fullOutputFrom": 60.0,
+      "fullOutputTo": 120.0
+    },
+    "sunSamples": [
+      {
+        "dayPercentage": 25.0,
+        "angleDeg": 350.0
+      },
+      {
+        "dayPercentage": 87.5,
+        "angleDeg": 190.0
+      }
+    ],
+    "panels": [
+      {
+        "id": "_base_solar_panel_i",
+        "rotating": false,
+        "profile": [
+          [
+            0.0,
+            100.0
+          ],
+          [
+            253.125,
+            300
+          ],
+          [
+            590.625,
+            300
+          ],
+          [
+            843.75,
+            100.0
+          ]
+        ],
+        "fullOutputSec": 337.5,
+        "energyPerCycleKJ": 202500.0,
+        "averageKW": 112.5,
+        "averageFactor": 0.375
+      },
+      {
+        "id": "_base_solar_panel_ii",
+        "rotating": true,
+        "profile": [
+          [
+            0.0,
+            650
+          ],
+          [
+            843.75,
+            650
+          ]
+        ],
+        "fullOutputSec": 843.75,
+        "energyPerCycleKJ": 548437.5,
+        "averageKW": 304.6875,
+        "averageFactor": 0.4688
+      }
+    ],
+    "basis": "GameRoot.TIME_SYSTEM_TICKS_PER_DAY/LOCKSTEP_TICKS_PER_SECOND; DayNightCycle.sunRotationSamples (scene, level files); FoundryNative SolarPanelEntity::perTickUpdates sun-angle window; profile = [seconds since sunrise, kW], linear in between"
+  },
   "frackingTowers": [
     {
       "id": "_base_fracking_tower_1",
