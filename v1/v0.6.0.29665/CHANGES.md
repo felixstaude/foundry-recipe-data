@@ -7,7 +7,7 @@
 | Steam-Build | 26414549 | 27308550 |
 | Kanal | beta | beta |
 | Unity | 2022.3.51f1 | 2022.3.51f1 |
-| Datum (generatedAt) | 2026-11-04T18:18:46+00:00 | 2026-12-13T13:36:45+00:00 |
+| Datum (generatedAt) | 2026-11-04T18:18:46+00:00 | 2026-12-15T19:27:39+00:00 |
 | Generator | foundry-export 1.0.0 | foundry-export 1.0.0 |
 | Schema-Version | 1.3 | 1.4 |
 | Template-Quelle | StreamingAssets/Templates | StreamingAssets/Templates |
