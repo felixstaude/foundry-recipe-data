@@ -7,7 +7,7 @@
   "title": "Update 5",
   "description": "Experimental Branch",
   "unityVersion": "2022.3.51f1",
-  "generatedAt": "2026-12-13T13:36:45+00:00",
+  "generatedAt": "2026-12-15T19:27:39+00:00",
   "generator": "foundry-export 1.0.0",
   "templateSource": "StreamingAssets/Templates",
   "previousVersion": "v0.6.0.29069",
@@ -126,7 +126,7 @@
     "elements.schema.json": "d3ce24a0c6282ca39aea832900e078c7c98eb4129523d2afa901a89dcaed24e9",
     "items.schema.json": "9cebb2bf5f517a82f8a69701f41b3b9f1aa385f9d57b17bd7b3e5f8e71caafc6",
     "localization.schema.json": "d2db13994f42a6d5199d69471830331f9003eaa3f520717408f9c16d1cbe6403",
-    "logistics.schema.json": "d56dce66ff241199d0ba1448372985a69f37fe062a72dbe3708ac23dd61b9060",
+    "logistics.schema.json": "526e3626743636393ea66b5a1ed7dad0840451d873c5259bb97c15ddb41be4cc",
     "machines.schema.json": "b3add9d9578a4ee4eeb0930f87811011436cf622eba2562240619a596826d6b2",
     "manifest.schema.json": "2a83238096851bac5f076c68897616b14b0d0f3586e55d398f188038847423db",
     "recipes.schema.json": "6277fe59835682a11f6279fd21aaa65d3818928a3201cfeecb94facb57c25bb5",
@@ -164,7 +164,7 @@
     },
     "logistics.json": {
       "count": 12,
-      "sha256": "71a77cb6551b2842e4d67ae9b2a40a15b73fcf6486f4eeb361707f228a4f615c"
+      "sha256": "a4163cbc68fd5f291726bc54a964a5ff0d020d1d3be85bebe97e5448f912b7ac"
     },
     "template_fields.json": {
       "count": 69,
